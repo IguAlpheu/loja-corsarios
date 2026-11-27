@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CORSÁRIOS · Vista sua liberdade</title>
+
+  <!-- Fontes do Google: Barlow Condensed (títulos) e Hanken Grotesk (textos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO: aparece em todas as telas -->
+  <header class="cabecalho">
+    <div class="cabecalho__principal">
+      <a class="logo" href="#inicio" aria-label="CORSÁRIOS, página inicial">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/logo-lavanda.png">
+          <img src="img/logo-roxo.png" alt="CORSÁRIOS" width="964" height="303">
+        </picture>
+      </a>
+
+      <form class="busca" data-formulario="busca" role="search">
+        <label class="so-leitor" for="busca-cabecalho">Buscar produtos</label>
+        <input id="busca-cabecalho" name="texto" placeholder="O que você procura hoje?" autocomplete="off">
+        <button aria-label="Buscar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>
+        </button>
+      </form>
+
+      <div class="cabecalho__acoes">
+        <a class="icone-botao" href="#favoritos" aria-label="Favoritos" title="Favoritos">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>
+          <span class="contador" id="contador-favoritos" hidden>0</span>
+        </a>
+        <a class="icone-botao" href="#conta" aria-label="Minha conta" title="Minha conta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </a>
+        <a class="icone-botao" href="#sacola" aria-label="Sacola" title="Sacola">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 016 0"/></svg>
+          <span class="contador" id="contador-sacola" hidden>0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Principal">
+      <div class="menu__lista">
+        <button data-acao="categoria" data-valor="">Novidades</button>
+        <button data-acao="categoria" data-valor="Feminino">Feminino</button>
+        <button data-acao="categoria" data-valor="Masculino">Masculino</button>
+        <button data-acao="categoria" data-valor="Acessórios">Acessórios</button>
+        <button data-acao="categoria" data-valor="Calçados">Calçados</button>
+        <a class="menu__abordo" href="#inicio">A bordo da CORSÁRIOS</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO: o JavaScript (js/app.js) desenha cada tela aqui dentro -->
+  <main id="conteudo" tabindex="-1"></main>
+
+  <!-- RODAPÉ: aparece em todas as telas -->
+  <footer class="rodape">
+    <div class="limite rodape__grade">
+      <div>
+        <img src="img/logo-amarelo.png" alt="CORSÁRIOS" width="964" height="303">
+        <p>Seu estilo. Suas regras.<br>Uma nova rota para se vestir.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <button data-acao="categoria" data-valor="">Novidades</button>
+        <button data-acao="categoria" data-valor="Feminino">Feminino</button>
+        <button data-acao="categoria" data-valor="Masculino">Masculino</button>
+        <button data-acao="categoria" data-valor="Acessórios">Acessórios</button>
+      </div>
+      <div>
+        <h3>Sua rota</h3>
+        <a href="#colecao">Coleção</a>
+        <a href="#favoritos">Favoritos</a>
+        <a href="#sacola">Sacola</a>
+        <a href="#conta">Minha conta</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="aviso" role="status"></div>
+
+  <!-- JAVASCRIPT: primeiro os dados, depois a lógica (a ordem importa) -->
+  <!-- GSAP: biblioteca de animação (JavaScript de terceiros) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
